@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decentralized Voting v2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🗳️ Votevotevote </h1>
+            
+            <div class="user-controls">
+                <p id="userAddress" class="hidden">Not Connected</p>
+                <button id="connectWalletBtn">Connect Wallet</button>
+                <button id="changeWalletBtn" class="hidden" onclick="changeWallet()">Switch Account</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="winnerSection" class="card hidden highlight-card">
+                <h2>🏆 Election Results</h2>
+                <h3 id="winnerText"></h3>
+            </div>
+
+            <div id="adminPanel" class="card hidden admin-border">
+                <h3>Admin Controls</h3>
+                <div class="input-group">
+                    <input type="text" id="candidateName" placeholder="New Candidate Name">
+                    <button onclick="addCandidate()">Add Candidate</button>
+                    <button onclick="endElection()" class="danger-btn">End Election</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Candidates</h2>
+                <table id="candidatesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Votes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="candidatesBody">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div id="statusMessage"></div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
